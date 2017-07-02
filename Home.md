@@ -12,7 +12,7 @@ Privacy Badger does not learn in Private Browsing / Incognito modes.
 
 Yes! Privacy Badger shouldn't be much affected by blocking third-party cookies in your browser. Even though cookies from third-party domains get rejected, third parties still try to set cookies, which Privacy Badger gets to see and learn from.
 
-Also note that cookies are one of many ways you can be tracked across the Web. For Privacy Badger, this means cookies are one of a few ways Badger learns which domains track you across the Web.
+Also note that cookies are one of many ways you can be tracked across the Web. For Privacy Badger, this means cookies are one of a few ways Badger learns which domains track you across the Web. At the moment, Privacy Badger also looks at localStorage-based tracking and tries to detect canvas fingerprinting. This list should grow in the future.
 
 ### Why does my browser connect to `fastly.com` on startup after installing Privacy Badger?
 
