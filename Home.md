@@ -10,9 +10,11 @@ Privacy Badger does not learn in Private Browsing / Incognito modes.
 
 ### Does Privacy Badger still work when blocking third-party cookies in the browser?
 
-Yes! Privacy Badger shouldn't be much affected by blocking third-party cookies in your browser. Even though cookies from third-party domains get rejected, third parties still try to set cookies, which Privacy Badger gets to see and learn from.
+When you tell your browser to deny third-party cookies, Privacy Badger still gets to learn from third parties trying to set cookies via HTTP headers (as well as from other tracking techniques such as canvas fingerprinting). Privacy Badger no longer gets to learn from cookies or HTML5 local storage being set via JavaScript, however.
 
-Also note that cookies are one of many ways you can be tracked across the Web. For Privacy Badger, this means cookies are one of a few ways Badger learns which domains track you across the Web. At the moment, Privacy Badger also looks at localStorage-based tracking and tries to detect canvas fingerprinting. This list should grow in the future.
+So, Privacy Badger still works, it'll just learn to block fewer trackers.
+
+Clearing history or already-set cookies shouldn't have any effect on Privacy Badger.
 
 ### Is Privacy Badger compatible with other privacy extensions and/or ad blockers?
 
