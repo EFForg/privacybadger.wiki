@@ -1,8 +1,10 @@
 Welcome to the Privacy Badger wiki!
 
-## FAQ
+# :warning: THIS FAQ IS DEPRECATED :warning:
 
-Also see the [FAQ on Privacy Badger's homepage](https://www.eff.org/privacybadger#badger-faq-header).
+Visit the [FAQ on Privacy Badger's homepage](https://www.eff.org/privacybadger#badger-faq-header) instead.
+
+## FAQ
 
 ### Why isn't my Badger learning to block anything?
 
