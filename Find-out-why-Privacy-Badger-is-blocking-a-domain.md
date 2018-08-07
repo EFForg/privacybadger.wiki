@@ -10,8 +10,16 @@ Try toggling individual blocked domains to "allowed," then reload the page. Keep
 1. Open the Privacy Badger extension background page.
 
 In Chrome: navigate to `chrome://extensions`, turn on "developer mode" in the top right corner, and then click on the "background page" link in the Privacy Badger panel.
+![Accessing the Chrome background page](https://i.imgur.com/Mu79MVm.png)
 
-In Firefox: navigate to `about:debugging`. Check the box to "Enable add-on debugging," then scroll down to find the Privacy Badger panel and click "debug." This will open up a new window, and might trigger an alert that says "An incoming request to permit remote debugging connection was detected...". Click "OK" to allow the connection.
+In Firefox: navigate to `about:debugging`, and check the box to "Enable add-on debugging."
+![Enable extension debugging in Firefox](https://i.imgur.com/v3zCeIv.png)
+
+Scroll down to find the Privacy Badger panel and click "debug." 
+![Debug Privacy Badger](https://i.imgur.com/3m0yUSg.png)
+
+This will open up a new window, and might trigger an alert that says "An incoming request to permit remote debugging connection was detected...". Click "OK" to allow the connection.
+![Allow incoming request](https://i.imgur.com/oX246gY.png)
 
 2. Copy the following JavaScript and paste it into the background page console. Replace "XXX" with the culprit domain you discovered above and run it.
 
