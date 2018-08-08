@@ -5,19 +5,19 @@ Visit the broken site and open Privacy Badger's popup window. This will show you
 
 Try toggling individual blocked domains to "allowed," then reload the page. Keep doing so until you find the domain or domains which, when unblocked, allow the page to load correctly.
 
-# Access the snitch map
+# Access Badger's database
 
 ## 1. Open the Privacy Badger extension background page.
 
 ### In Chrome: 
-Navigate to `chrome://extensions`, turn on "developer mode" in the top right corner, and then click on the "background page" link in the Privacy Badger panel.
+Navigate to `chrome://extensions`, turn on "developer mode" in the top right corner, and then click on the "background page" link in Privacy Badger's box.
 ![Accessing the Chrome background page](https://i.imgur.com/Mu79MVm.png)
 
 ### In Firefox: 
 Navigate to `about:debugging`, and check the box to "Enable add-on debugging."
 ![Enable extension debugging in Firefox](https://i.imgur.com/v3zCeIv.png)
 
-Scroll down to find the Privacy Badger panel and click "debug." 
+Scroll down to find the Privacy Badger panel and click "Debug." 
 ![Debug Privacy Badger](https://i.imgur.com/3m0yUSg.png)
 
 This will open up a new window, and might trigger an alert that says "An incoming request to permit remote debugging connection was detected...". Click "OK" to allow the connection.
@@ -40,4 +40,4 @@ Replace "XXX" with the culprit domain you discovered above and run it.
 }());
 ```
 
-This should print the decisions your Badger reached for the domain in question and any related domains, as well as the sites where Badger saw these domains perform tracking actions. Please paste this output verbatim into the "broken site" issue template to help us diagnose the issue.
+This should print the decisions your Badger reached for the domain in question and any related domains, as well as the sites where Badger saw these domains perform tracking actions.
