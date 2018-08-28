@@ -3,7 +3,7 @@ Is Privacy Badger breaking a site by blocking too much? This page will help you 
 ## 1. Find the culprit domain
 Visit the broken site and open Privacy Badger's popup window. This will show you a list of domains next to sliders set to red, yellow, or green. Most likely, the culprit is one of the "blocked" domains (set to red).
 
-Try toggling individual blocked domains to "allowed," then reload the page. Keep doing so until you find the domain or domains which, when unblocked, allow the page to load correctly.
+Try toggling individual blocked domains to "allowed," then reload the page. Keep doing so until you find the domain or domains which, when unblocked, allow the page to load correctly. This domain is the *probable culprit*, and you'll need it for later.
 
 ## 2. Open Privacy Badger's extension background page
 
@@ -22,7 +22,7 @@ This will open up a new window, and might trigger an alert that says "An incomin
 ![Allow incoming request](https://i.imgur.com/oX246gY.png)
 
 ## 3. Copy the following JavaScript and paste it into the background page console
-Replace "XXX" with the culprit domain you discovered above and run it.
+Replace "XXX" with the culprit domain you discovered above (NOT the domain of the broken site) and run it.
 
 ```javascript
 (function () {
