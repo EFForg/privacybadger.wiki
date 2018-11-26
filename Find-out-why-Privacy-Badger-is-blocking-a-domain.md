@@ -27,17 +27,26 @@ Replace "XXX" with the culprit domain you discovered above (NOT the domain of th
 ```javascript
 (function () {
   const STR = getBaseDomain("XXX");
-  let out = [];
+  let out = [], load = badger.storage.getBadgerStorageObject;
   out.push("**** ACTION_MAP for " + STR);
-  _.each(badger.storage.getBadgerStorageObject('action_map').getItemClones(), (obj, domain) => {
-    if (domain.indexOf(STR) != -1) out.push(domain + " " + JSON.stringify(obj, null, 2));
+  _.each(load('action_map').getItemClones(), (obj, domain) => {
+    if (domain.indexOf(STR) != -1) {
+      out.push(domain + " " + JSON.stringify(obj, null, 2));
+    }
   });
   out.push("**** SNITCH_MAP for " + STR);
-  _.each(badger.storage.getBadgerStorageObject('snitch_map').getItemClones(), (sites, domain) => {
-    if (domain.indexOf(STR) != -1) out.push(domain + " " + JSON.stringify(sites, null, 2));
+  _.each(load('snitch_map').getItemClones(), (sites, domain) => {
+    if (domain.indexOf(STR) != -1) {
+      out.push(domain + " " + JSON.stringify(sites, null, 2)); 
+    }
   });
   if (out.length == 2) {
-    console.log("\n\nNo debug information found ...\n\nPlease double-check that you are looking up the correct \"culprit\" domain. You want the domain that Badger blocks on the page and that breaks the page when blocked. You don't want the page's own domain.\n\n");
+    console.log(
+      "\n\nNo debug information found ...\n\n" +
+      "Please double-check that you put in the correct \"culprit\" domain. " +
+      "You want the domain that Badger blocks on the page. " +
+      "You don't want the page's own domain.\n\n"
+    );
   } else {
     console.log("\n\n" + out.join("\n") + "\n\n");
   }
