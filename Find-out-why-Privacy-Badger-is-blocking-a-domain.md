@@ -27,15 +27,17 @@ Replace "XXX" with the culprit domain you discovered above (NOT the domain of th
 ```javascript
 (function () {
   const STR = getBaseDomain("XXX");
-  let out = [], load = badger.storage.getBadgerStorageObject;
+  let out = [],
+    actionMap = badger.storage.getBadgerStorageObject('action_map'),
+    snitchMap = badger.storage.getBadgerStorageObject('snitch_map');
   out.push("**** ACTION_MAP for " + STR);
-  _.each(load('action_map').getItemClones(), (obj, domain) => {
+  _.each(actionMap.getItemClones(), (obj, domain) => {
     if (domain.indexOf(STR) != -1) {
       out.push(domain + " " + JSON.stringify(obj, null, 2));
     }
   });
   out.push("**** SNITCH_MAP for " + STR);
-  _.each(load('snitch_map').getItemClones(), (sites, domain) => {
+  _.each(snitchMap.getItemClones(), (sites, domain) => {
     if (domain.indexOf(STR) != -1) {
       out.push(domain + " " + JSON.stringify(sites, null, 2)); 
     }
