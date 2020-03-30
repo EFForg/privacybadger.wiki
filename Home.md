@@ -2,7 +2,7 @@ Welcome to the Privacy Badger wiki!
 
 # :warning: THIS FAQ IS DEPRECATED :warning:
 
-Visit the [FAQ on Privacy Badger's homepage](https://www.eff.org/privacybadger/faq) instead.
+Visit the [FAQ on Privacy Badger's homepage](https://privacybadger.org/#faq) instead.
 
 ## FAQ
 
