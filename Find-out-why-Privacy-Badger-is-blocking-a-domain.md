@@ -27,8 +27,8 @@ Replace "XXX" with the culprit domain you discovered above (NOT the domain of th
 (function () {
   const STR = getBaseDomain("XXX");
   let out = [],
-    actionMap = badger.storage.getBadgerStorageObject('action_map'),
-    snitchMap = badger.storage.getBadgerStorageObject('snitch_map');
+    actionMap = badger.storage.getStore('action_map'),
+    snitchMap = badger.storage.getStore('snitch_map');
   out.push("**** ACTION_MAP for " + STR);
   _.each(actionMap.getItemClones(), (obj, domain) => {
     if (domain.indexOf(STR) != -1) {
