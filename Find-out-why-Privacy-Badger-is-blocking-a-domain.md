@@ -24,7 +24,8 @@ Try toggling individual blocked domains to "allowed," then reload the page. Keep
 Replace "XXX" with the culprit domain you discovered above (NOT the domain of the broken site) and run it.
 
 ```javascript
-(function () {
+(async function () {
+  const { getBaseDomain } = await import('../lib/basedomain.js');
   const STR = getBaseDomain("XXX");
   let out = [],
     actionMap = badger.storage.getStore('action_map'),
