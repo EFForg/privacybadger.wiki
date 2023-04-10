@@ -31,15 +31,15 @@ Replace "XXX" with the culprit domain you discovered above (NOT the domain of th
     actionMap = badger.storage.getStore('action_map'),
     snitchMap = badger.storage.getStore('snitch_map');
   out.push("**** ACTION_MAP for " + STR);
-  for (let [domain, obj] of Object.entries(actionMap.getItemClones())) {
+  for (let domain of actionMap.keys()) {
     if (domain.indexOf(STR) != -1) {
-      out.push(domain + " " + JSON.stringify(obj, null, 2));
+      out.push(domain + " " + JSON.stringify(actionMap.getItem(domain), null, 2));
     }
   }
   out.push("**** SNITCH_MAP for " + STR);
-  for (let [domain, sites] of Object.entries(snitchMap.getItemClones())) {
-    if (domain.indexOf(STR) != -1) {
-      out.push(domain + " " + JSON.stringify(sites, null, 2)); 
+  for (let base of snitchMap.keys()) {
+    if (base.indexOf(STR) != -1) {
+      out.push(base + " " + JSON.stringify(snitchMap.getItem(base), null, 2)); 
     }
   }
   if (out.length == 2) {
